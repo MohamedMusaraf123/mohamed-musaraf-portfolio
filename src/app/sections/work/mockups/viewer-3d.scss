@@ -1,0 +1,172 @@
+.viewport {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 10%, #1b2230 0%, #0b0d12 70%);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: 0.75;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.b1 { width: 45%; height: 40%; left: 8%; top: 22%; background: rgb(96 165 250 / 0.35); }
+.b2 { width: 40%; height: 45%; left: 48%; top: 12%; background: rgb(196 245 66 / 0.22); animation-delay: -3s; }
+.b3 { width: 35%; height: 30%; left: 55%; top: 50%; background: rgb(244 114 182 / 0.18); animation-delay: -6s; }
+
+@keyframes drift {
+  to { transform: translate(6%, -4%) scale(1.08); }
+}
+
+.floor {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -10%;
+  height: 55%;
+  background:
+    linear-gradient(to right, rgb(196 245 66 / 0.16) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(to bottom, rgb(196 245 66 / 0.16) 1px, transparent 1px) 0 0 / 28px 28px;
+  transform: perspective(260px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+
+.chips {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pill--chip {
+  background: rgb(10 11 15 / 0.75);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.pill--on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill--rec {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  background: rgb(10 11 15 / 0.75);
+  border: 1px solid rgb(248 113 113 / 0.5);
+  color: #fca5a5;
+}
+
+.rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: rec 1.2s ease-in-out infinite;
+}
+
+@keyframes rec {
+  50% { opacity: 0.25; }
+}
+
+.marker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform: translate(-6px, -6px);
+}
+
+.marker__pin {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgb(10 11 15 / 0.7);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    animation: ping 2s ease-out infinite;
+  }
+}
+
+@keyframes ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+.marker__label {
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  background: rgb(10 11 15 / 0.82);
+  border: 1px solid var(--border-strong);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.hud {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  background: rgb(10 11 15 / 0.82);
+  border: 1px solid var(--border);
+}
+
+.hud__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  background: #262a35;
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+}
+
+.fill--proc {
+  width: 60%;
+  background: var(--accent);
+  animation: fillup 4s ease-in-out infinite alternate;
+}
+
+.fill--score {
+  width: 78%;
+  background: #93c5fd;
+  animation: fillup 5s ease-in-out -1s infinite alternate;
+}
+
+@keyframes fillup {
+  from { transform: scaleX(0.55); }
+  to { transform: scaleX(1); }
+}

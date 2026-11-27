@@ -1,0 +1,85 @@
+// Shared look for the illustrative product mockups.
+:host {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text);
+  user-select: none;
+}
+
+.mock {
+  background: #0d0f14;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -35px rgb(0 0 0 / 0.9);
+}
+
+.mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3f3f46;
+  }
+
+  span {
+    margin-left: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+}
+
+.mock__body {
+  padding: 1rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.skel {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #262a35;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pill--live {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgb(196 245 66 / 0.35);
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
